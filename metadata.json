@@ -1,0 +1,6 @@
+{
+  "name": "Portofino Italy",
+  "description": "Portofino Italy — Boutique de mode masculine, élégance italienne Old Money & Sport Chic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

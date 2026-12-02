@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-obsidian: #111111;
+  --color-warmwhite: #F8F7F4;
+  --color-charcoal: #292929;
+  --color-beige: #D8CBB8;
+  --color-olive: #626B52;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Cairo", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F8F7F4;
+    color: #111111;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  html.dark {
+    background-color: #111111;
+    color: #F8F7F4;
+    color-scheme: dark;
+  }
+
+  html[dir="rtl"] body,
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4,
+  html[dir="rtl"] button,
+  html[dir="rtl"] input,
+  html[dir="rtl"] select,
+  html[dir="rtl"] textarea {
+    font-family: var(--font-arabic);
+  }
+
+  html[dir="rtl"] p,
+  html[dir="rtl"] span,
+  html[dir="rtl"] label,
+  html[dir="rtl"] a {
+    letter-spacing: 0;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+}
+
+html[dir="rtl"] .font-editorial {
+  font-family: var(--font-arabic);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
